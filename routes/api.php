@@ -1,6 +1,7 @@
 <?php
 
 use App\Http\Controllers\RfidInformationController;
+use App\Http\Controllers\EspInformationController;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Route;
 
@@ -12,3 +13,4 @@ Route::get('/user', function (Request $request) {
 Route::post('/rfid/{tag_info}', [RfidInformationController::class, 'getTagByInfo']);
 
 Route::resource('rfid-information', RfidInformationController::class);
+Route::get('/esp-information', [EspInformationController::class, 'index']);
