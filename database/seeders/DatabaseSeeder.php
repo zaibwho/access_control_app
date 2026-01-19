@@ -22,6 +22,9 @@ class DatabaseSeeder extends Seeder
             'email' => 'test@example.com',
         ]);
 
+        // Seed a demo user (can edit later)
+        $this->call(UserSeeder::class);
+
         $this->call(RfidInformationSeeder::class);
     }
 }

@@ -10,6 +10,9 @@ Route::get('/user', function (Request $request) {
 })->middleware('auth:sanctum');
 
 
+// Place specific routes before parameterized routes to avoid accidental capture
+Route::post('/rfid/deduct-amount', [RfidInformationController::class, 'deductAmount']);
+
 Route::post('/rfid/{tag_info}', [RfidInformationController::class, 'getTagByInfo']);
 
 Route::resource('rfid-information', RfidInformationController::class);
